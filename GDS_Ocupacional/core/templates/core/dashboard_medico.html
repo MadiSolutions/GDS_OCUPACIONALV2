@@ -1,0 +1,130 @@
+{% extends 'core/base_medico.html' %}
+
+{% block content %}
+<div class="medico-dashboard">
+    <div class="welcome-banner">
+        <div class="welcome-text">
+            <h1>Bienvenido, Dr. {{ user.nombre }}</h1>
+            <p>Resumen de actividades del día.</p>
+        </div>
+        <div class="welcome-actions">
+            <button class="btn-primary-medico">
+                <i class="fas fa-plus"></i> Nueva Atención
+            </button>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+                <h3>12</h3>
+                <p>Pacientes Hoy</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon orange">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-info">
+                <h3>4</h3>
+                <p>En Espera</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon green">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-info">
+                <h3>8</h3>
+                <p>Atendidos</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="fas fa-file-contract"></i>
+            </div>
+            <div class="stat-info">
+                <h3>2</h3>
+                <p>Aptitudes Pdtes.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Lista de Pacientes en Espera -->
+        <div class="card patient-list">
+            <div class="card-header">
+                <h2><i class="fas fa-user-clock"></i> Pacientes en Espera</h2>
+                <a href="#" class="view-all">Ver todos</a>
+            </div>
+            <div class="card-body p-0">
+                <table class="medico-table">
+                    <thead>
+                        <tr>
+                            <th>Hora</th>
+                            <th>Paciente</th>
+                            <th>Empresa</th>
+                            <th>Protocolo</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>08:00</td>
+                            <td>Juan Pérez</td>
+                            <td>Minera Los Andes</td>
+                            <td>Altura 1.8m</td>
+                            <td><span class="badge-status waiting">En Triaje</span></td>
+                            <td><button class="btn-sm btn-action">Llamar</button></td>
+                        </tr>
+                        <tr>
+                            <td>08:15</td>
+                            <td>Maria Rodriguez</td>
+                            <td>Construcciones JJ</td>
+                            <td>Básico</td>
+                            <td><span class="badge-status ready">Listo</span></td>
+                            <td><button class="btn-sm btn-action">Atender</button></td>
+                        </tr>
+                        <tr>
+                            <td>08:30</td>
+                            <td>Carlos Gomez</td>
+                            <td>Servicios Express</td>
+                            <td>Soldador</td>
+                            <td><span class="badge-status waiting">En Laboratorio</span></td>
+                            <td><button class="btn-sm btn-action" disabled>Espere</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Agenda / Calendario Rápido -->
+        <div class="card agenda-card">
+            <div class="card-header">
+                <h2><i class="far fa-calendar-check"></i> Próximas Citas</h2>
+            </div>
+            <div class="card-body">
+                <div class="appointment-item">
+                    <div class="time">09:00</div>
+                    <div class="details">
+                        <strong>Revisión de Aptitud</strong>
+                        <span>Empresa: Tech Solutions</span>
+                    </div>
+                </div>
+                <div class="appointment-item">
+                    <div class="time">10:30</div>
+                    <div class="details">
+                        <strong>Capacitación Salud</strong>
+                        <span>Sala de Reuniones</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

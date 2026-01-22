@@ -1,0 +1,32 @@
+{% extends 'core/base_dashboard.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/proyectos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1>Eliminar Proyecto</h1>
+    <a href="{% url 'proyectos' %}" class="btn-secondary">
+        <i class="fas fa-arrow-left"></i> Volver
+    </a>
+</div>
+
+<div class="delete-container">
+    <div class="delete-card">
+        <div class="warning-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h2>¿Estás seguro?</h2>
+        <p>Estás a punto de eliminar el proyecto de la empresa: <strong>{{ proyecto.empresa.razon_social }}</strong></p>
+        <p class="warning-text">Esta acción no se puede deshacer.</p>
+
+        <form method="post" class="delete-actions">
+            {% csrf_token %}
+            <a href="{% url 'proyectos' %}" class="btn-secondary">Cancelar</a>
+            <button type="submit" class="btn-danger">Confirmar Eliminación</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

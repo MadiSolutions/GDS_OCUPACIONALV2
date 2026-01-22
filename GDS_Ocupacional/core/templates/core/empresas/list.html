@@ -1,0 +1,546 @@
+{% extends 'core/base_dashboard.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/empresas.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1>GestiÃ³n de {{ title }}</h1>
+    <div class="header-actions">
+        <form method="get" class="search-form">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" name="q" placeholder="Buscar por RUC o Razon Social" value="{{ search_query }}">
+                {% if search_query %}
+                <a href="{% url 'empresas' %}" class="clear-search" title="Limpiar búsqueda"><i
+                        class="fas fa-times"></i></a>
+                {% endif %}
+            </div>
+        </form>
+        <button type="button" class="btn-primary" onclick="openModal('modalCrear')">
+            <i class="fas fa-plus"></i> Nueva Empresa
+        </button>
+    </div>
+</div>
+
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>RUC</th>
+                <th>Razón Social</th>
+                <th>Dirección</th>
+                <th>Contactos</th>
+                <th>Tarifario</th>
+                <th>Tipo Pago</th>
+                <th>Proyectos</th>
+                <th>Perfiles</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for empresa in empresas %}
+            <tr>
+                <td>{% if empresa.estado %}
+                    <span class="status-indicator active" title="Activo"></span>
+                    {% else %}
+                    <span class="status-indicator inactive" title="Inactivo"></span>
+                    {% endif %}
+                </td>
+                <td>
+                    {{ empresa.ruc }}
+                </td>
+                <td>{{ empresa.razon_social }}</td>
+                <td>{{ empresa.direccion|default:"-" }}</td>
+                <td>
+                    <button class="view-contacts" data-id="{{ empresa.id_empresa }}"
+                        data-company-name="{{ empresa.razon_social }}" title="Ver Contactos">
+                        <i class="fas fa-address-book"></i> Contactos
+                    </button>
+                </td>
+                <td>{{ empresa.get_tarifario_display|default:"-" }}</td>
+                <td>{{ empresa.get_tipo_pago_display|default:"-" }}</td>
+                <td>
+                    <button class="view-projects" data-id="{{ empresa.id_empresa }}"
+                        data-company-name="{{ empresa.razon_social }}">Ver Proyectos
+                    </button>
+                </td>
+                <td>
+                    <button type="button" class="btn-icon-small view-profiles" data-id="{{ empresa.id_empresa }}"
+                        data-company-name="{{ empresa.razon_social }}" title="Gestionar Perfiles">
+                        <i class="fas fa-users"></i>
+                    </button>
+                </td>
+                <td>
+                    <button type="button" class="action-btn btn-edit" data-id="{{ empresa.id_empresa }}" title="Editar"
+                        data-ruc="{{ empresa.ruc }}" data-razon="{{ empresa.razon_social }}"
+                        data-direccion="{{ empresa.direccion|default:'' }}"
+                        data-nom="{{ empresa.nom_contacto|default:'' }}"
+                        data-num="{{ empresa.num_contacto|default:'' }}"
+                        data-email="{{ empresa.correo_contacto|default:'' }}"
+                        data-cargo="{{ empresa.cargo_contacto|default:'' }}"
+                        data-tarifario="{{ empresa.tarifario|default:'' }}"
+                        data-tipo="{{ empresa.tipo_pago|default:'' }}"
+                        data-estado="{{ empresa.estado|yesno:'true,false' }}">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <a href="{% url 'empresa_delete' empresa.id_empresa %}" class="action-btn delete" title="Eliminar">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="11" style="text-align: center; padding: 40px; color: #888;">
+                    No hay empresas registradas
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- PaginaciÃ³n -->
+{% if empresas.has_other_pages %}
+<div class="pagination">
+    <div class="step-links">
+        {% if empresas.has_previous %}
+        <a href="?page=1{% if search_query %}&q={{ search_query }}{% endif %}" class="page-link first">&laquo;</a>
+        <a href="?page={{ empresas.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}"
+            class="page-link prev">&lsaquo;</a>
+        {% endif %}
+
+        <span class="current-page">
+            PÃ¡gina {{ empresas.number }} de {{ empresas.paginator.num_pages }}
+        </span>
+
+        {% if empresas.has_next %}
+        <a href="?page={{ empresas.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}"
+            class="page-link next">&rsaquo;</a>
+        <a href="?page={{ empresas.paginator.num_pages }}{% if search_query %}&q={{ search_query }}{% endif %}"
+            class="page-link last">&raquo;</a>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Modal Crear Empresa -->
+<div id="modalCrear" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Nueva Empresa</h2>
+            <span class="close" onclick="closeModal('modalCrear')">&times;</span>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>RUC (11 dÃ­gitos)</label>
+                        {{ form.ruc }}
+                    </div>
+                    <div class="form-group">
+                        <label>RazÃ³n Social</label>
+                        {{ form.razon_social }}
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>DirecciÃ³n Fiscal</label>
+                    {{ form.direccion }}
+                </div>
+
+
+                <h3 class="section-title">Contactos</h3>
+                <div id="contacts-container">
+                    <div class="contact-row" data-index="0">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre</label>
+                                <input type="text" name="contact_nombre_0" class="form-control"
+                                    placeholder="Nombre completo">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" name="contact_email_0" class="form-control"
+                                    placeholder="email@ejemplo.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <input type="text" name="contact_telefono_0" class="form-control"
+                                    placeholder="Teléfono">
+                            </div>
+                            <div class="form-group">
+                                <label>Cargo</label>
+                                <input type="text" name="contact_cargo_0" class="form-control" placeholder="Cargo">
+                            </div>
+                        </div>
+                        <button type="button" class="btn-remove-contact" onclick="removeContact(0)"
+                            style="display:none;">
+                            <i class="fas fa-times"></i> Eliminar
+                        </button>
+                    </div>
+                </div>
+                <button type="button" class="btn-add-contact" onclick="addContact()">
+                    <i class="fas fa-plus"></i> Agregar Contacto
+                </button>
+
+                <h3 class="section-title">Datos Comerciales</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tipo de Pago</label>
+                        {{ form.tipo_pago }}
+                    </div>
+                    <div class="form-group">
+                        <label>Tarifario</label>
+                        {{ form.tarifario }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        {{ form.estado }} Activo
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeModal('modalCrear')">Cancelar</button>
+                <button type="submit" class="btn-primary">Guardar Empresa</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Editar Empresa -->
+<div id="modalEditar" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Editar Empresa</h2>
+            <span class="close" onclick="closeModal('modalEditar')">&times;</span>
+        </div>
+        <form id="formEditar" method="post">
+            {% csrf_token %}
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>RUC (11 dÃ­gitos)</label>
+                        <input type="text" id="edit_ruc" name="ruc" class="form-control" required maxlength="11"
+                            oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 11)">
+                    </div>
+                    <div class="form-group">
+                        <label>Razon Social</label>
+                        <input type="text" id="edit_razon_social" name="razon_social" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Direccicon Fiscal</label>
+                    <input type="text" id="edit_direccion" name="direccion" class="form-control">
+                </div>
+
+                <h3 class="section-title">Contactos</h3>
+                <div id="edit-contacts-container">
+                    <!-- Dynamic contacts loaded via JS -->
+                </div>
+                <button type="button" class="btn-add-contact" onclick="addContact('edit')">
+                    <i class="fas fa-plus"></i> Agregar Contacto
+                </button>
+
+                <h3 class="section-title">Datos Comerciales</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tipo de Pago</label>
+                        <select id="edit_tipo_pago" name="tipo_pago" class="form-control">
+                            <option value="CONTADO">CONTADO</option>
+                            <option value="CREDITO">CREDITO</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tarifario</label>
+                        <select id="edit_tarifario" name="tarifario" class="form-control">
+                            <option value="A">Tarifario A</option>
+                            <option value="B">Tarifario B</option>
+                            <option value="C">Tarifario C</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="edit_estado" name="estado" class="form-check-input"> Activo
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeModal('modalEditar')">Cancelar</button>
+                <button type="submit" class="btn-primary">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Ver Proyectos -->
+<div id="modalProyectos" class="modal">
+    <div class="modal-content modal-large">
+        <div class="modal-header">
+            <h2>Proyectos de <span id="project_company_name"></span></h2>
+            <span class="close" onclick="closeModal('modalProyectos')">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div id="project_list_view">
+                <div class="actions-bar" style="margin-bottom: 15px; text-align: right;">
+                    <button type="button" class="btn-primary btn-sm" onclick="showProjectForm()">
+                        <i class="fas fa-plus"></i> Nuevo Proyecto
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table id="projects_table">
+                        <thead>
+                            <tr>
+                                <th>Descripción</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projects_list">
+                            <!-- Projects will be loaded here via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="project_form_view" style="display: none;">
+                <input type="hidden" id="project_id">
+                <input type="hidden" id="project_empresa_id">
+                <div class="form-group">
+                    <label>Descripción del Proyecto</label>
+                    <textarea id="project_descripcion" class="form-control" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="project_estado" class="form-check-input" checked> Activo
+                    </label>
+                </div>
+                <div class="form-actions" style="margin-top: 15px; text-align: right;">
+                    <button type="button" class="btn-secondary btn-sm" onclick="hideProjectForm()">Cancelar</button>
+                    <button type="button" class="btn-primary btn-sm" onclick="saveProject()">Guardar</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="closeModal('modalProyectos')">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Ver Contactos -->
+<div id="modalContactos" class="modal">
+    <div class="modal-content modal-large">
+        <div class="modal-header">
+            <h2>Contactos de <span id="contact_company_name"></span></h2>
+            <span class="close" onclick="closeModal('modalContactos')">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Cargo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contacts_list">
+                        <!-- Contacts will be loaded here via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="closeModal('modalContactos')">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openProjectModal(cId, cName) {
+        document.getElementById('project_company_name').textContent = cName;
+        document.getElementById('project_empresa_id').value = cId;
+        fetch('/api/proyectos/list/' + cId + '/').then(r => r.json()).then(d => {
+            const tbody = document.getElementById('projects_list');
+            tbody.innerHTML = '';
+            if (d.proyectos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;padding:20px;color:#888;">No hay proyectos registrados</td></tr>';
+            } else {
+                d.proyectos.forEach(p => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+          <td>${p.descripcion}</td>
+          <td><span class="status-${p.estado ? 'active' : 'inactive'}">${p.estado ? 'Activo' : 'Inactivo'}</span></td>
+          <td>
+            <button class="action-btn delete" onclick="deleteProject(${p.id})" title="Eliminar"><i class="fas fa-trash"></i></button>
+          </td>
+        `;
+                    tbody.appendChild(tr);
+                });
+            }
+        });
+        document.getElementById('modalProyectos').style.display = 'block';
+    }
+
+    function showProjectForm(project = null) {
+        document.getElementById('project_list_view').style.display = 'none';
+        document.getElementById('project_form_view').style.display = 'block';
+        if (project) {
+            document.getElementById('project_id').value = project.id;
+            document.getElementById('project_descripcion').value = project.descripcion;
+            document.getElementById('project_estado').checked = project.estado;
+            document.getElementById('project_estado_subida').checked = project.estado_subida;
+        } else {
+            document.getElementById('project_id').value = '';
+            document.getElementById('project_descripcion').value = '';
+            document.getElementById('project_estado').checked = true;
+            document.getElementById('project_estado_subida').checked = false;
+        }
+    }
+
+    function hideProjectForm() {
+        document.getElementById('project_form_view').style.display = 'none';
+        document.getElementById('project_list_view').style.display = 'block';
+    }
+
+    function editProject(project) {
+        showProjectForm(project);
+    }
+
+    function deleteProject(id) {
+        if (!confirm('¿Está seguro de eliminar este proyecto?')) return;
+        const cId = document.getElementById('project_empresa_id').value;
+        fetch('/api/proyectos/delete/' + id + '/', {
+            method: 'POST',
+            headers: { 'X-CSRFToken': getCookie('csrftoken') }
+        }).then(r => r.json()).then(d => {
+            if (d.success) openProjectModal(cId, document.getElementById('project_company_name').textContent);
+            else alert('Error: ' + d.error);
+        });
+    }
+
+    function saveProject() {
+        const id = document.getElementById('project_id').value;
+        const cId = document.getElementById('project_empresa_id').value;
+        const desc = document.getElementById('project_descripcion').value;
+        const estado = document.getElementById('project_estado').checked;
+        const subida = document.getElementById('project_estado_subida').checked;
+        if (!desc) { alert('Ingrese descripción'); return; }
+        const url = id ? '/api/proyectos/update/' + id + '/' : '/api/proyectos/create/';
+        fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': getCookie('csrftoken') },
+            body: JSON.stringify({ empresa_id: cId, descripcion: desc, estado: estado, estado_subida: subida })
+        }).then(r => r.json()).then(d => {
+            if (d.success) {
+                hideProjectForm();
+                openProjectModal(cId, document.getElementById('project_company_name').textContent);
+            } else alert('Error: ' + d.error);
+        });
+    }
+
+    function getCookie(name) {
+        let v = null;
+        if (document.cookie) {
+            document.cookie.split(';').forEach(c => {
+                const cookie = c.trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) v = decodeURIComponent(cookie.substring(name.length + 1));
+            });
+        }
+        return v;
+    }
+</script>
+<script src="{% static 'core/js/empresas.js' %}"></script>
+
+<!-- Modal Perfiles Ocupacionales -->
+<div id="modalPerfiles" class="modal">
+    <div class="modal-content modal-large" style="width: 80% !important; max-width: 1200px !important;">
+        <div class="modal-header">
+            <h2>Gestión de Perfiles - <span id="profile_company_name"></span></h2>
+            <span class="close" onclick="closeProfileModal()">&times;</span>
+        </div>
+        <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+            <!-- Profile Form -->
+            <div id="profile_form_section">
+                <input type="hidden" id="profile_empresa_id">
+                <input type="hidden" id="profile_perfil_id">
+
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label>Nombre del Perfil <span style="color: red;">*</span></label>
+                        <input type="text" id="profile_nombre" class="form-control"
+                            placeholder="Ej: Perfil Administrativo" required>
+                    </div>
+                    <div class="form-group" style="flex: 3;">
+                        <label>Descripción</label>
+                        <input type="text" id="profile_descripcion" class="form-control"
+                            placeholder="Descripción breve del perfil">
+                    </div>
+                </div>
+
+                <!-- Tabs for Test Categories -->
+                <div class="profile-tabs-container" style="margin-top: 20px;">
+                    <h3 style="margin-bottom: 10px;">Seleccionar Pruebas por Especialidad</h3>
+                    <div class="profile-tabs" id="profile_tabs">
+                        <!-- Tabs will be dynamically loaded here -->
+                    </div>
+                    <div class="profile-tab-content" id="profile_tab_content">
+                        <!-- Tab content will be dynamically loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Existing Profiles List (Optional - can be shown initially) -->
+            <div id="profile_list_section" style="display: none;">
+                <div style="text-align: right; margin-bottom: 15px;">
+                    <button type="button" class="btn-primary btn-sm" onclick="showProfileForm()">
+                        <i class="fas fa-plus"></i> Nuevo Perfil
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table id="profiles_table">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Pruebas</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="profiles_list">
+                            <!-- Profiles will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn-secondary" onclick="closeProfileModal()">Cancelar</button>
+            <button type="button" class="btn-primary" onclick="saveProfile()">
+                <i class="fas fa-save"></i> Guardar Perfil
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

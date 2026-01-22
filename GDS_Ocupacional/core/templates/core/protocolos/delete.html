@@ -1,0 +1,32 @@
+{% extends 'core/base_dashboard.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/protocolos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1>Eliminar Protocolo</h1>
+    <a href="{% url 'protocolos' %}" class="btn-secondary">
+        <i class="fas fa-arrow-left"></i> Volver
+    </a>
+</div>
+
+<div class="delete-container">
+    <div class="delete-card">
+        <div class="warning-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h2>¿Estás seguro?</h2>
+        <p>Estás a punto de eliminar el protocolo: <strong>{{ protocolo.nombre }}</strong></p>
+        <p class="warning-text">Esta acción no se puede deshacer. Los datos relacionados podrían verse afectados.</p>
+
+        <form method="post" class="delete-actions">
+            {% csrf_token %}
+            <a href="{% url 'protocolos' %}" class="btn-secondary">Cancelar</a>
+            <button type="submit" class="btn-danger">Confirmar Eliminación</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

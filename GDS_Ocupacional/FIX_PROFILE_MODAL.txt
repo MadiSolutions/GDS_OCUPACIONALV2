@@ -1,0 +1,18 @@
+// INSTRUCCIONES PARA ARREGLAR EL MODAL DE PERFILES
+// 
+// Busca en empresas.js la sección que dice:
+// "// FORCED PROFILE MODAL FIX (Event Delegation)"
+// 
+// Reemplaza TODO ese bloque (desde "document.addEventListener('click'..." 
+// hasta el cierre "});" ) con este código:
+
+// Profile Modal Event Delegation
+document.addEventListener('click', function (e) {
+    const btn = e.target.closest('.view-profiles');
+    if (btn) {
+        e.preventDefault();
+        const empresaId = btn.dataset.id;
+        const empresaNombre = btn.dataset.companyName;
+        openProfileModal(empresaId, empresaNombre);
+    }
+});

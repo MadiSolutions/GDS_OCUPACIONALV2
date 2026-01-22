@@ -1,0 +1,201 @@
+{% extends 'core/base_dashboard.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/proyectos.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="content-header">
+    <h1>Gestión de {{ title }}</h1>
+    <div class="header-actions">
+        <form method="get" class="search-form">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" name="q" placeholder="Buscar por Descripción o Empresa" value="{{ search_query }}">
+                {% if search_query %}
+                <a href="{% url 'proyectos' %}" class="clear-search" title="Limpiar búsqueda"><i
+                        class="fas fa-times"></i></a>
+                {% endif %}
+            </div>
+        </form>
+        <button type="button" class="btn-primary" onclick="openModal('modalCrear')">
+            <i class="fas fa-plus"></i> Nuevo Proyecto
+        </button>
+    </div>
+</div>
+
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Empresa</th>
+                <th>Descripción</th>
+                <th>Estado Subida</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for proyecto in proyectos %}
+            <tr>
+                <td>{{ proyecto.empresa.razon_social }}</td>
+                <td>{{ proyecto.descripcion|truncatechars:100|default:"-" }}</td>
+                <td>
+                    {% if proyecto.estado_subida %}
+                    <span class="status-active">Subido</span>
+                    {% else %}
+                    <span class="status-inactive">Pendiente</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if proyecto.estado %}
+                    <span class="status-active">Activo</span>
+                    {% else %}
+                    <span class="status-inactive">Inactivo</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <button type="button" class="action-btn btn-edit" data-id="{{ proyecto.id_proyecto }}"
+                        title="Editar" data-empresa="{{ proyecto.empresa.id_empresa }}"
+                        data-descripcion="{{ proyecto.descripcion|default:'' }}"
+                        data-subida="{{ proyecto.estado_subida|yesno:'true,false' }}"
+                        data-estado="{{ proyecto.estado|yesno:'true,false' }}">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    <a href="{% url 'proyecto_delete' proyecto.id_proyecto %}" class="action-btn delete"
+                        title="Eliminar">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; padding: 40px; color: #888;">
+                    No hay proyectos registrados
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Paginación -->
+{% if proyectos.has_other_pages %}
+<div class="pagination">
+    <div class="step-links">
+        {% if proyectos.has_previous %}
+        <a href="?page=1{% if search_query %}&q={{ search_query }}{% endif %}" class="page-link first">&laquo;</a>
+        <a href="?page={{ proyectos.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}"
+            class="page-link prev">&lsaquo;</a>
+        {% endif %}
+
+        <span class="current-page">
+            Página {{ proyectos.number }} de {{ proyectos.paginator.num_pages }}
+        </span>
+
+        {% if proyectos.has_next %}
+        <a href="?page={{ proyectos.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}"
+            class="page-link next">&rsaquo;</a>
+        <a href="?page={{ proyectos.paginator.num_pages }}{% if search_query %}&q={{ search_query }}{% endif %}"
+            class="page-link last">&raquo;</a>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Modal Crear Proyecto -->
+<div id="modalCrear" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Nuevo Proyecto</h2>
+            <span class="close" onclick="closeModal('modalCrear')">&times;</span>
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Empresa</label>
+                    {{ form.empresa }}
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    {{ form.descripcion }}
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            {{ form.estado_subida }} Subido
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            {{ form.estado }} Activo
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeModal('modalCrear')">Cancelar</button>
+                <button type="submit" class="btn-primary">Guardar Proyecto</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Editar Proyecto -->
+<div id="modalEditar" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Editar Proyecto</h2>
+            <span class="close" onclick="closeModal('modalEditar')">&times;</span>
+        </div>
+        <form id="formEditar" method="post">
+            {% csrf_token %}
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Empresa</label>
+                    <select name="empresa" id="edit_empresa" class="form-select" required>
+                        {% for x, y in form.fields.empresa.choices %}
+                        <option value="{{ x }}">{{ y }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea id="edit_descripcion" name="descripcion" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="edit_subida" name="estado_subida" class="form-check-input">
+                            Subido
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="edit_estado" name="estado" class="form-check-input"> Activo
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="closeModal('modalEditar')">Cancelar</button>
+                <button type="submit" class="btn-primary">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'core/js/proyectos.js' %}"></script>
+{% endblock %}

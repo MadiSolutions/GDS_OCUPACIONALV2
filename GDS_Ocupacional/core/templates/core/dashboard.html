@@ -1,0 +1,66 @@
+{% extends 'core/base_dashboard.html' %}
+
+{% block content %}
+<div class="content-header">
+    <h1>Panel de Control</h1>
+</div>
+
+<div class="card-grid">
+    <div class="card">
+        <i class="fas fa-building fa-2x" style="color: #3498db;"></i>
+        <h3>5</h3>
+        <p>Empresas Activas</p>
+    </div>
+    <div class="card">
+        <i class="fas fa-file-medical fa-2x" style="color: #e67e22;"></i>
+        <h3>12</h3>
+        <p>Protocolos Vigentes</p>
+    </div>
+    <div class="card">
+        <i class="fas fa-users fa-2x" style="color: #2ecc71;"></i>
+        <h3>148</h3>
+        <p>Usuarios del Sistema</p>
+    </div>
+    <div class="card">
+        <i class="fas fa-chart-line fa-2x" style="color: #9b59b6;"></i>
+        <h3>89%</h3>
+        <p>Eficiencia Mensual</p>
+    </div>
+</div>
+
+<div class="content-header" style="margin-top: 40px;">
+    <h2>Actividad Reciente</h2>
+</div>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Usuario</th>
+                <th>Acción</th>
+                <th>Módulo</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Hoy, 10:30</td>
+                <td>Admin</td>
+                <td>Creó nueva empresa</td>
+                <td>Empresas</td>
+            </tr>
+            <tr>
+                <td>Ayer, 16:45</td>
+                <td>Medico 1</td>
+                <td>Subió protocolo</td>
+                <td>Protocolos</td>
+            </tr>
+            <tr>
+                <td>Ayer, 09:12</td>
+                <td>Admin</td>
+                <td>Registró personal</td>
+                <td>Administrativos</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

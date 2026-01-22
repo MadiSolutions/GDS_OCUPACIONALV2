@@ -1,0 +1,552 @@
+/* ========================================
+   ESTILOS DE EMPRESAS
+   ======================================== */
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-box input {
+    padding: 10px 35px 10px 40px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    width: 300px;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+.search-box input:focus {
+    width: 350px;
+    border-color: #1abc9c;
+    box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.1);
+    outline: none;
+}
+
+.search-box .fa-search {
+    position: absolute;
+    left: 15px;
+    color: #aaa;
+}
+
+.clear-search {
+    position: absolute;
+    right: 15px;
+    color: #999;
+    cursor: pointer;
+}
+
+.clear-search:hover {
+    color: #e74c3c;
+}
+
+/* ========================================
+   TABLA
+   ======================================== */
+
+.table-container {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+thead {
+    background: #f8f9fa;
+    border-bottom: 2px solid #eee;
+}
+
+th {
+    padding: 15px 20px;
+    text-align: left;
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 15px 20px;
+    color: #555;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.95em;
+}
+
+tbody tr:hover {
+    background-color: #fcfcfc;
+}
+
+/* ========================================
+   MODALES
+   ======================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 2% auto;
+    width: 700px;
+    /* Modal más ancho para empresas */
+    max-width: 95%;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideDown 0.3s ease;
+}
+
+.modal-header {
+    padding: 20px 30px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-title {
+    font-size: 1em;
+    color: #34495e;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 5px;
+    margin: 20px 0 15px 0;
+    font-weight: 600;
+}
+
+.close {
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.close:hover {
+    color: #000;
+}
+
+.modal-body {
+    padding: 20px 30px;
+}
+
+.modal-footer {
+    padding: 20px 30px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* ========================================
+   FORMULARIOS
+   ======================================== */
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+    font-size: 13px;
+}
+
+.form-control {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #1abc9c;
+    box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.1);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+/* ========================================
+   BOTONES
+   ======================================== */
+
+.btn-primary {
+    background: #1abc9c;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: #16a085;
+}
+
+.btn-secondary {
+    background: #95a5a6;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn-secondary:hover {
+    background: #7f8c8d;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #95a5a6;
+    font-size: 1.1em;
+    margin: 0 5px;
+    transition: color 0.2s;
+}
+
+.action-btn:hover {
+    color: #3498db;
+}
+
+.action-btn.delete:hover {
+    color: #e74c3c;
+}
+
+.view-contacts {
+    background-color: #9b59b6;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.view-contacts:hover {
+    background-color: #8e44ad;
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   ESTADOS
+   ======================================== */
+
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.status-indicator.active {
+    background-color: #2ecc71;
+    box-shadow: 0 0 5px rgba(46, 204, 113, 0.4);
+}
+
+.status-indicator.inactive {
+    background-color: #e74c3c;
+    box-shadow: 0 0 5px rgba(231, 76, 60, 0.4);
+}
+
+/* ========================================
+   ANIMACIONES
+   ======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   BOTONES DE PROYECTOS
+   ======================================== */
+
+.btn-icon {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.btn-icon:hover {
+    background-color: #2980b9;
+    transform: translateY(-1px);
+}
+
+.btn-icon .badge {
+    background: white;
+    color: #3498db;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.75em;
+    font-weight: bold;
+    min-width: 20px;
+    text-align: center;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.9em;
+}
+
+/* ========================================
+   ESTILOS DEL MODAL DE PROYECTOS
+   ======================================== */
+
+.projects-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.projects-list li {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.projects-list li:last-child {
+    border-bottom: none;
+}
+
+.project-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.project-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.project-name {
+    font-weight: 500;
+    color: #333;
+    flex: 1;
+}
+
+.project-status {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.project-status.active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.project-status.inactive {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.project-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-icon-small {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #95a5a6;
+    font-size: 1.1em;
+    padding: 4px 8px;
+    transition: color 0.2s;
+    border-radius: 3px;
+}
+
+.btn-icon-small:hover {
+    background-color: #f0f0f0;
+}
+
+.btn-icon-small.edit:hover {
+    color: #3498db;
+}
+
+.btn-icon-small.delete:hover {
+    color: #e74c3c;
+}
+
+.no-projects {
+    color: #777;
+    text-align: center;
+    padding: 30px;
+    font-style: italic;
+}
+
+.actions-bar {
+    margin-bottom: 15px;
+    text-align: right;
+}
+
+.form-actions {
+    margin-top: 15px;
+    text-align: right;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+/* Dynamic Contacts Styles */
+.contact-row { background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #eee; position: relative; animation: fadeIn 0.3s ease; }
+.btn-add-contact { background-color: #3498db; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 0.9em; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; transition: background 0.2s; }
+.btn-add-contact:hover { background-color: #2980b9; }
+.btn-remove-contact { background-color: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8em; margin-top: 5px; display: inline-flex; align-items: center; gap: 5px; }
+.btn-remove-contact:hover { background-color: #c0392b; }
+
+/* Modal Large for Contacts (Maximized) */
+.modal-large { width: 95% !important; max-width: 1600px !important; height: 90vh; display: flex; flex-direction: column; }
+.modal-large .modal-body { flex: 1; overflow-y: auto; padding: 20px; }
+.modal-large .table-container { box-shadow: none; border: 1px solid #eee; }
+@media (max-width: 768px) { .modal-large { width: 98% !important; height: 95vh; } }
+
+/* ADJUSTED Modal Large for Contacts (Reduced Height) */
+.modal-large { height: 70vh !important; }
+
+/* DYNAMIC HEIGHT ADJUSTMENT */
+.modal-large { height: auto !important; max-height: 90vh !important; }
+.modal-large .modal-body { overflow-y: auto; }
+
+/* ===== PROFILE TABS STYLES ===== */
+.profile-tabs {
+    display: flex;
+    gap: 5px;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.profile-tab {
+    padding: 10px 20px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    transition: all 0.3s;
+}
+
+.profile-tab:hover {
+    color: #1abc9c;
+    background: #f8f9fa;
+}
+
+.profile-tab.active {
+    color: #1abc9c;
+    border-bottom-color: #1abc9c;
+    font-weight: 600;
+}
+
+.profile-tab-content {
+    margin-top: 15px;
+}
+
+.profile-tab-pane {
+    display: none;
+}
+
+.profile-tab-pane.active {
+    display: block;
+}
+
+.prueba-checkbox {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}

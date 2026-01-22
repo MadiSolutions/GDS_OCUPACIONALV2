@@ -1,0 +1,29 @@
+{% extends 'core/base_dashboard.html' %}
+
+{% block content %}
+<div class="delete-container"
+    style="max-width: 500px; margin: 50px auto; text-align: center; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+    <div class="icon-box" style="margin-bottom: 20px;">
+        <i class="fas fa-exclamation-circle" style="font-size: 60px; color: #e74c3c;"></i>
+    </div>
+
+    <h2 style="color: #2c3e50; margin-bottom: 15px;">¿Eliminar Empresa?</h2>
+
+    <p style="color: #666; font-size: 16px; margin-bottom: 30px; line-height: 1.5;">
+        Estás a punto de eliminar la empresa: <br>
+        <strong>{{ empresa.razon_social }}</strong> (RUC: {{ empresa.ruc }})
+        <br><br>
+        <span style="color: #e74c3c; font-size: 14px;"><strong>¡Advertencia!</strong> Esta acción no se puede
+            deshacer.</span>
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="actions" style="display: flex; gap: 15px; justify-content: center;">
+            <a href="{% url 'empresas' %}" class="btn-secondary"
+                style="text-decoration: none; display: inline-block;">Cancelar</a>
+            <button type="submit" class="btn-primary" style="background-color: #e74c3c;">Confirmar Eliminación</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

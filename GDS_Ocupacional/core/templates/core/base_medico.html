@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Médico - {{ title }}</title>
+    <!-- CSS Dependencies -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/medico.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="medico-theme">
+    <div class="dashboard-container">
+        <!-- Sidebar Médico -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>GDS Médico</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-label">CONSULTORIO</span>
+                    <a href="{% url 'dashboard_medico' %}"
+                        class="nav-item {% if request.resolver_match.url_name == 'dashboard_medico' %}active{% endif %}">
+                        <i class="fas fa-home"></i>
+                        <span>Inicio</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-user-injured"></i>
+                        <span>Pacientes del Día</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Admisiones</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-label">HISTORIAL</span>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-history"></i>
+                        <span>Historias Clínicas</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fas fa-file-medical-alt"></i>
+                        <span>Resultados</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Dr. {{ user.nombre }}</span>
+                        <span class="user-role">Médico Ocupacional</span>
+                    </div>
+                </div>
+                <a href="{% url 'logout' %}" class="logout-btn" title="Cerrar Sesión">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="top-bar">
+                <div class="toggle-sidebar">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="topbar-actions">
+                    <button class="action-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="date-display">
+                        <i class="far fa-calendar-alt"></i>
+                        <span>{% now "l, d F Y" %}</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-wrapper">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Toggle Sidebar
+        document.querySelector('.toggle-sidebar').addEventListener('click', function () {
+            document.body.classList.toggle('sidebar-collapsed');
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>
